@@ -1,0 +1,12 @@
+ollama
+uvicorn
+python-multipart
+fastapi
+pydantic
+python-docx
+pypdf2
+streamlit
+requests
+setuptools
+docx>=0.2.4
+python-dotenv

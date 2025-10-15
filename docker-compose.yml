@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  noreon-chatbot:
+    image: livis999/noreon_image:latest
+    container_name: Noreon-ChatBot
+    ports:
+      - "8005:8000"   # FastAPI backend
+      - "11500:11434" # Ollama server
+      - "8550:8501"   # Streamlit frontend
+    volumes:
+      - "Edit this path:/root/.ollama"  # update path here
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    tty: true
+    stdin_open: true
